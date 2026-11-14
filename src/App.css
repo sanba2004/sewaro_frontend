@@ -1196,3 +1196,115 @@ html, body {
   will-change: transform, opacity;
   transform-origin: center center;
 }
+/* ==========================================================================
+   MOBILE FIXES - hero section + public tracking result card
+   Paste at the VERY END of App.css so it wins over the earlier rules.
+   Everything is inside the media query, so desktop is untouched.
+   ========================================================================== */
+@media screen and (max-width: 600px) {
+
+  /* ---------- HERO ---------- */
+  /* The base rule uses "100% auto", which on a tall phone screen shrinks the
+     image into a thin strip. "cover" fills the whole hero instead. */
+  .hero-banner {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .hero-overlay {
+    background: rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .hero-content {
+    padding: 0 16px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.6rem !important;
+    text-wrap: balance;
+  }
+
+  .hero-content p {
+    font-size: 1rem !important;
+    line-height: 1.5;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .search-track-form {
+    margin-top: 16px !important;
+  }
+
+  /* Explicit colours so the text stays readable on every browser */
+  .track-input-field {
+    background: #2b2f36 !important;
+    color: #ffffff !important;
+  }
+
+  .track-input-field::placeholder {
+    color: #b8bec7;
+  }
+
+  /* ---------- TRACKING RESULT CARD ---------- */
+  .trk-section {
+    padding: 24px 12px !important;
+  }
+
+  .trk-card {
+    padding: 20px 16px !important;
+    border-radius: 10px !important;
+  }
+
+  .trk-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+
+  .trk-status-block {
+    text-align: left !important;
+  }
+
+  .trk-ref {
+    font-size: 18px !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Timeline becomes vertical: circle on the left, label on the right */
+  .trk-timeline {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    margin-top: 22px !important;
+  }
+
+  .trk-line {
+    top: 16px !important;
+    bottom: 16px !important;
+    left: 14px !important;
+    right: auto !important;
+    width: 4px !important;
+    height: auto !important;
+  }
+
+  .trk-step {
+    flex: none !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .trk-circle {
+    flex-shrink: 0 !important;
+  }
+
+  .trk-label {
+    margin-top: 0 !important;
+    text-align: left !important;
+    font-size: 14px !important;
+  }
+}
