@@ -1,0 +1,348 @@
+/* ==========================================================================
+   CUSTOMER SUPPORT PAGE
+   All classes are prefixed "cs-" so nothing else on the site is affected.
+   Uses your existing palette variables when present (with fallbacks).
+   ========================================================================== */
+
+.cs-page {
+  --cs-ink: var(--sw-ink, #0f172a);
+  --cs-navy: var(--sw-blue-deep, #123a5e);
+  --cs-primary: #0056b3;
+  --cs-primary-hover: #004494;
+  --cs-slate: var(--sw-slate, #48566b);
+  --cs-line: #e2e8f0;
+
+  min-height: calc(100vh - 70px);   /* viewport minus the 70px navbar */
+  background: #f1f5f9;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--cs-ink);
+  text-align: left;
+}
+
+/* ---------------------------- HEADER BAND ---------------------------- */
+.cs-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px 96px;          /* extra bottom space so the cards overlap it */
+  color: #ffffff;
+  background: linear-gradient(160deg, var(--cs-ink) 0%, var(--cs-navy) 100%);
+}
+
+.cs-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 20% 20%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 20% 20%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+.cs-hero::after {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  right: -140px;
+  top: -200px;
+  background: radial-gradient(circle, rgba(29, 111, 184, 0.45), transparent 65%);
+  pointer-events: none;
+}
+
+.cs-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+  padding: 7px 14px 7px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #dbe7f5;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cs-back:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cs-back:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.cs-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono, 'IBM Plex Mono', Menlo, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9fc4e8;
+}
+
+.cs-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display, 'Space Grotesk', 'Segoe UI', sans-serif);
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+
+.cs-lead {
+  max-width: 560px;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #c6d3e3;
+}
+
+/* ---------------------------- MAIN ---------------------------- */
+.cs-main {
+  max-width: 1100px;
+  margin: -56px auto 0;             /* pull the cards up over the header band */
+  padding: 0 24px 56px;
+  position: relative;
+  z-index: 2;
+}
+
+/* contact cards */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cs-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 24px;
+  background: #ffffff;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.35);
+}
+
+.cs-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  color: var(--cs-primary);
+  background: #e8f1fb;
+  border-radius: 10px;
+}
+
+.cs-card-label {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.cs-card-value {
+  margin: 0;
+  font-family: var(--font-display, 'Space Grotesk', 'Segoe UI', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cs-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cs-card-value-email {
+  font-size: 1.05rem;
+}
+
+.cs-card-value-text {
+  font-size: 1.3rem;
+}
+
+a.cs-card-value {
+  color: var(--cs-primary);
+}
+
+a.cs-card-value:hover {
+  color: var(--cs-primary-hover);
+  text-decoration: underline;
+}
+
+.cs-card-note {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--cs-slate);
+}
+
+.cs-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cs-primary);
+  text-decoration: none;
+}
+
+.cs-card-link:hover {
+  color: var(--cs-primary-hover);
+  text-decoration: underline;
+}
+
+a.cs-card-value:focus-visible,
+.cs-card-link:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* map + help */
+.cs-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.cs-map {
+  overflow: hidden;
+  min-height: 300px;
+  background: #e2e8f0;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.35);
+}
+
+.cs-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+}
+
+.cs-help {
+  padding: 26px 24px;
+  background: #ffffff;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.35);
+}
+
+.cs-help-title {
+  margin: 0 0 16px;
+  color :#000;
+  font-family: var(--font-display, 'Space Grotesk', 'Segoe UI', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.cs-help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-help-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--cs-ink);
+}
+
+.cs-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  color: var(--cs-primary);
+  background: #e8f1fb;
+  border-radius: 50%;
+}
+
+.cs-help-tip {
+  margin: 0;
+  padding-top: 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--cs-slate);
+  border-top: 1px solid var(--cs-line);
+}
+
+/* ---------------------------- RESPONSIVE ---------------------------- */
+@media (max-width: 900px) {
+  .cs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-lower {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-map,
+  .cs-map iframe {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cs-hero {
+    padding: 28px 16px 84px;
+  }
+
+  .cs-main {
+    padding: 0 16px 40px;
+  }
+
+  .cs-card,
+  .cs-help {
+    padding: 22px 18px;
+  }
+}
+
+/* ---------------------------- TOUCH TARGETS ----------------------------
+   44px minimum hit areas on phones and tablets, without changing the layout. */
+@media (max-width: 900px), (pointer: coarse) {
+  .cs-back {
+    min-height: 44px;
+  }
+
+  a.cs-card-value {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+
+  .cs-card-link {
+    padding: 14px 0;
+    margin-top: 0;
+    margin-bottom: -14px;
+  }
+}

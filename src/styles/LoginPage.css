@@ -1,0 +1,457 @@
+/* ==========================================================================
+   LOGIN PAGE
+   All classes are prefixed "lg-" so they cannot clash with App.css.
+   Uses your existing palette variables when present (with fallbacks).
+   ========================================================================== */
+
+.lg-page {
+  --lg-ink: var(--sw-ink, #0f172a);
+  --lg-navy: var(--sw-blue-deep, #123a5e);
+  --lg-primary: #0056b3;
+  --lg-primary-hover: #004494;
+  --lg-slate: var(--sw-slate, #48566b);
+  --lg-line: #cbd5e1;
+  --lg-danger: #b91c1c;
+
+  min-height: calc(100vh - 70px);   /* viewport minus the 70px navbar */
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  background: #ffffff;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--lg-ink);
+  text-align: left;                 /* stops a centred parent (auth wrapper) from centring everything */
+}
+
+/* ---------------------------- BRAND PANEL ---------------------------- */
+.lg-brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 64px 56px 40px;
+  color: #ffffff;
+  background: linear-gradient(160deg, var(--lg-ink) 0%, var(--lg-navy) 100%);
+}
+
+/* faint engineering grid */
+.lg-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 30%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 30% 30%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+/* soft blue glow */
+.lg-brand::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -180px;
+  bottom: -220px;
+  background: radial-gradient(circle, rgba(29, 111, 184, 0.45), transparent 65%);
+  pointer-events: none;
+}
+
+.lg-brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lg-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono, 'IBM Plex Mono', Menlo, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9fc4e8;
+  margin-bottom: 18px;
+}
+
+.lg-brand-title {
+  font-family: var(--font-display, 'Space Grotesk', 'Segoe UI', sans-serif);
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  max-width: 440px;
+  margin-bottom: 16px;
+}
+
+.lg-brand-text {
+  max-width: 400px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #c6d3e3;
+}
+
+/* decorative route */
+.lg-route {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.lg-route-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  font-family: var(--font-mono, 'IBM Plex Mono', Menlo, monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.lg-route-item::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  bottom: -50%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.lg-route-item:last-child::before {
+  display: none;
+}
+
+.lg-route-dot {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: var(--lg-ink);
+}
+
+.lg-route-item.is-done {
+  color: #ffffff;
+}
+
+.lg-route-item.is-done .lg-route-dot {
+  border-color: #5aa6e6;
+  background: #5aa6e6;
+}
+
+.lg-brand-foot {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------------------------- FORM PANEL ---------------------------- */
+.lg-form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: #ffffff;
+}
+
+.lg-form-inner {
+  width: 100%;
+  max-width: 400px;
+}
+
+.lg-title {
+  font-family: var(--font-display, 'Space Grotesk', 'Segoe UI', sans-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--lg-ink);
+  margin-bottom: 8px;
+}
+
+.lg-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--lg-slate);
+  margin-bottom: 28px;
+}
+
+.lg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lg-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.lg-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--lg-ink);
+}
+
+/* input with leading icon */
+.lg-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lg-field .lg-icon {
+  position: absolute;
+  left: 14px;
+  color: #7a8799;
+  pointer-events: none;
+}
+
+.lg-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--lg-ink);
+  background: #ffffff;
+  border: 1px solid var(--lg-line);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lg-input-password {
+  padding-right: 46px;
+}
+
+.lg-input::placeholder {
+  color: #94a3b8;
+}
+
+.lg-input:hover {
+  border-color: #94a3b8;
+}
+
+.lg-input:focus {
+  outline: none;
+  border-color: var(--lg-primary);
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.18);
+}
+
+.lg-input[aria-invalid='true'] {
+  border-color: var(--lg-danger);
+}
+
+.lg-input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+}
+
+/* stop Chrome autofill turning the field grey/yellow */
+.lg-input:-webkit-autofill,
+.lg-input:-webkit-autofill:hover,
+.lg-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: var(--lg-ink);
+  caret-color: var(--lg-ink);
+}
+
+/* show/hide password */
+.lg-toggle {
+  position: absolute;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lg-toggle:hover {
+  color: var(--lg-ink);
+  background: #f1f5f9;
+}
+
+/* error */
+.lg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--lg-danger);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.lg-alert svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* primary button */
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--lg-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lg-btn:hover:not(:disabled) {
+  background: var(--lg-primary-hover);
+}
+
+.lg-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.3);
+}
+
+.lg-btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.lg-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: lg-spin 0.7s linear infinite;
+}
+
+@keyframes lg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* link-style buttons */
+.lg-link {
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--lg-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.lg-link:hover {
+  color: var(--lg-primary-hover);
+  text-decoration: underline;
+}
+
+.lg-link:focus-visible,
+.lg-toggle:focus-visible {
+  outline: 2px solid var(--lg-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lg-switch {
+  margin-top: 26px;
+  padding-top: 22px;
+  font-size: 0.9rem;
+  color: var(--lg-slate);
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+}
+
+.lg-switch .lg-link {
+  font-size: 0.9rem;
+}
+
+/* ---------------------------- RESPONSIVE ---------------------------- */
+@media (max-width: 900px) {
+  .lg-page {
+    grid-template-columns: 1fr;
+  }
+
+  .lg-brand {
+    display: none;
+  }
+
+  .lg-form-wrap {
+    align-items: flex-start;
+    padding: 40px 20px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lg-title {
+    font-size: 1.6rem;
+  }
+
+  .lg-form-wrap {
+    padding: 28px 16px 24px;
+  }
+
+  /* 16px stops iOS Safari zooming the page when a field is focused */
+  .lg-input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-input,
+  .lg-btn {
+    transition: none;
+  }
+
+  .lg-spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* ---------------------------- TOUCH TARGETS ----------------------------
+   Phones and tablets: 16px inputs (stops iOS zoom) and 44px minimum hit areas. */
+@media (max-width: 900px), (pointer: coarse) {
+  .lg-input {
+    font-size: 16px;
+  }
+
+  .lg-toggle {
+    width: 44px;
+    height: 44px;
+    right: 1px;
+  }
+
+  /* bigger hit area without moving the surrounding text */
+  .lg-link {
+    display: inline-block;
+    padding: 14px 6px;
+    margin: -14px -6px;
+  }
+}
