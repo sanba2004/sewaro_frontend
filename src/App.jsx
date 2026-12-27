@@ -25,6 +25,7 @@ import bgimageimg from './assets/bgimage.png';
 import Quote from './views/Quote';
 import CustomerService from './components/CustomerService'; 
 import WireframeBackground from './components/WireframeBackground';
+import { Analytics } from '@vercel/analytics/react';
 // ✨ INLINE REUSABLE SCROLL REVEAL COMPONENT 
 function ScrollReveal({ children }) {
   const [scale, setScale] = useState(0.1);    
@@ -806,6 +807,7 @@ function App() {
       {showSuccess && (
         <SuccessModal message="Your email has been verified. You can now sign in." onConfirm={() => { setShowSuccess(false); setAuthMode('login'); setTempEmail(''); }} />
       )}
+      <Analytics />
     </div>
   );
 }
